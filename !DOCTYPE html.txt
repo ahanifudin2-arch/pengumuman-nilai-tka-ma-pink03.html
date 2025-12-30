@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pengumuman Nilai Tes Akademik MA PINK 03 TP 2025/2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #1f2937;
+    }
+    h2 {
+      text-align: center;
+      font-size: 16px;
+      font-weight: normal;
+      color: #4b5563;
+    }
+    .search-box {
+      text-align: center;
+      margin: 20px 0;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      max-width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #e5e7eb;
+    }
+    .not-found {
+      text-align: center;
+      color: red;
+      margin-top: 20px;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      text-align: center;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pengumuman Nilai Tes Kemampuan Akademik</h1>
+    <h2>Siswa Eligible Madrasah Aliyah PINK 03<br />Tahun Pelajaran 2025/2026</h2>
+
+    <div class="search-box">
+      <input type="text" id="nisnInput" placeholder="Masukkan NISN" />
+      <button onclick="cariData()">Lihat Nilai</button>
+    </div>
+
+    <div id="hasil"></div>
+
+    <div class="footer">
+      © MA PINK 03 | Pengumuman Resmi – Data hanya dapat diakses per NISN
+    </div>
+  </div>
+
+  <script>
+    const dataURL = "https://gist.githubusercontent.com/ahanifudin2-arch/b9f35cba3f45cfe93a81364d50051daa/raw/38d4e7917b9100cd4704a1b28ab70057ccd30a7f/gistfile1.txt";
+    let dataSiswa = [];
+
+    fetch(dataURL)
+      .then(res => res.text())
+      .then(text => {
+        const rows = text.trim().split("\n");
+        dataSiswa = rows.map(r => r.split(",").map(c => c.trim()));
+      });
+
+    function cariData() {
+      const nisn = document.getElementById("nisnInput").value.trim();
+      const hasil = document.getElementById("hasil");
+      hasil.innerHTML = "";
+
+      if (!nisn) return;
+
+      const siswa = dataSiswa.find(d => d[0] === nisn);
+
+      if (!siswa) {
+        hasil.innerHTML = '<div class="not-found">Data dengan NISN tersebut tidak ditemukan.</div>';
+        return;
+      }
+
+      hasil.innerHTML = `
+        <table>
+          <tr><th>NISN</th><td>${siswa[0]}</td></tr>
+          <tr><th>Nama Peserta</th><td>${siswa[1]}</td></tr>
+          <tr><th>Kelas</th><td>${siswa[2]}</td></tr>
+        </table>
+        <table>
+          <tr>
+            <th>Bahasa Indonesia</th>
+            <th>Matematika</th>
+            <th>Bahasa Inggris</th>
+          </tr>
+          <tr>
+            <td>${siswa[3]}</td>
+            <td>${siswa[4]}</td>
+            <td>${siswa[5]}</td>
+          </tr>
+        </table>
+        <table>
+          <tr>
+            <th>Pilihan 1</th><th>Nilai</th>
+            <th>Pilihan 2</th><th>Nilai</th>
+            <th>Eligible</th>
+          </tr>
+          <tr>
+            <td>${siswa[6]}</td><td>${siswa[7]}</td>
+            <td>${siswa[8]}</td><td>${siswa[9]}</td>
+            <td><strong>${siswa[10]}</strong></td>
+          </tr>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>
